@@ -63,3 +63,27 @@ SoleFlow is a fictional storefront created for portfolio and learning purposes. 
 ---
 
 **Built as a personal Shopify development portfolio project.**
+
+## Screenshots
+
+### Homepage
+![SoleFlow Homepage](homepage.png)
+
+### Product Page
+![SoleFlow Product Page](product%20page.png)
+
+### Mobile View
+![SoleFlow Mobile View](mobile%20view.png)
+
+### Shopping Cart
+![SoleFlow Shopping Cart](shopping%20cart.png)
+
+### Performance Testing
+**Desktop**
+![PageSpeed Desktop Results](pagespeed%20desktop%20results.png)
+
+**Mobile**
+![PageSpeed Mobile Results](pagespeed%20mobile%20results.png)
+
+### GA4 A/B Testing
+![SoleFlow GA4 A/B Test](GA4-ab-test.png)
