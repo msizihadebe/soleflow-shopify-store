@@ -1,0 +1,61 @@
+
+<section class="soleflow-cart">
+  <h1>Your shopping bag</h1>
+
+  {% if cart.item_count == 0 %}
+    <p>Your bag is currently empty.</p>
+    <a href="/collections/all">Continue shopping</a>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="soleflow-cart__item">
+          {% if item.image %}
+            {{
+              item.image
+              | image_url: width: 180
+              | image_tag: loading: 'lazy', alt: item.product.title
+            }}
+          {% endif %}
+
+          <div>
+            <h2>{{ item.product.title | escape }}</h2>
+            <p>{{ item.final_price | money }}</p>
+
+            <label for="quantity-{{ item.key }}">Quantity</label>
+            <input
+              id="quantity-{{ item.key }}"
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+            >
+
+            <a href="{{ item.url_to_remove }}">Remove</a>
+          </div>
+        </div>
+      {% endfor %}
+
+      <button type="submit" name="update">Update cart</button>
+
+      <p class="soleflow-cart__total">
+        Subtotal: {{ cart.total_price | money }}
+      </p>
+
+      <button type="submit" name="checkout">
+        Proceed to checkout
+      </button>
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "SoleFlow cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SoleFlow cart"
+    }
+  ]
+}
+{% endschema %}

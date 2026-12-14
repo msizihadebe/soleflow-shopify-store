@@ -1,0 +1,384 @@
+
+<style>
+  .soleflow-gallery {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .soleflow-gallery__thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .soleflow-gallery__thumbnail {
+    width: 100%;
+    padding: 0;
+    border: 1px solid rgba(33, 30, 26, 0.16);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f7f3ec;
+    cursor: pointer;
+  }
+
+  .soleflow-gallery__thumbnail[aria-pressed="true"] {
+    border: 2px solid #211e1a;
+  }
+
+  .soleflow-gallery__thumbnail img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .soleflow-gallery__main {
+    background: #f7f3ec;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .soleflow-gallery__main img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  @media screen and (max-width: 749px) {
+    .soleflow-gallery {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .soleflow-gallery__thumbnails {
+      flex-direction: row;
+      order: 2;
+    }
+
+    .soleflow-gallery__thumbnail {
+      width: 76px;
+      flex: 0 0 76px;
+    }
+
+    .soleflow-gallery__main {
+      order: 1;
+    }
+  }
+</style>
+
+<section class="product-page">
+
+  <div class="product-page__media">
+
+    {% if product.images.size > 0 %}
+
+      <div class="soleflow-gallery">
+
+        <div class="soleflow-gallery__thumbnails"
+          aria-label="Product image thumbnails">
+
+          {% for image in product.images %}
+
+            <button
+              type="button"
+              class="soleflow-gallery__thumbnail"
+              data-soleflow-image
+              data-image-url="{{ image | image_url: width: 1400 }}"
+              data-image-alt="{{ image.alt | default: product.title | escape }}"
+              aria-label="View product image {{ forloop.index }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{
+                image
+                | image_url: width: 240
+                | image_tag:
+                  loading: 'lazy',
+                  alt: image.alt
+              }}
+            </button>
+
+          {% endfor %}
+
+        </div>
+
+        <div class="soleflow-gallery__main">
+
+          {{
+            product.featured_image
+            | image_url: width: 1400
+            | image_tag:
+              id: 'SoleFlowMainImage',
+              loading: 'eager',
+              alt: product.title
+          }}
+
+        </div>
+
+      </div>
+
+    {% else %}
+
+      <div class="product-page__placeholder">
+        Product image coming soon
+      </div>
+
+    {% endif %}
+
+  </div>
+
+  <div class="product-page__details">
+
+    <p class="product-page__eyebrow">
+      EVERYDAY ESSENTIALS
+    </p>
+
+    <h1>{{ product.title | escape }}</h1>
+
+    {% assign current_variant = product.selected_or_first_available_variant %}
+
+    <p class="product-page__price">
+      {{ current_variant.price | money }}
+    </p>
+
+    <div class="product-page__description">
+      {{ product.description }}
+    </div>
+
+    {% form 'product', product, id: 'SoleFlowProductForm' %}
+
+      <input
+        type="hidden"
+        name="id"
+        value="{{ current_variant.id }}"
+      >
+
+      <p
+        class="product-page__availability"
+        id="SoleFlowAvailability"
+        aria-live="polite"
+      >
+        {% if current_variant.available %}
+          Available to add to cart
+        {% else %}
+          Currently unavailable
+        {% endif %}
+      </p>
+
+      <label for="SoleFlowQuantity">
+        Quantity
+      </label>
+
+      <input
+        id="SoleFlowQuantity"
+        type="number"
+        name="quantity"
+        min="1"
+        step="1"
+        value="1"
+        required
+      >
+
+      <button
+        class="product-page__add"
+        id="SoleFlowAddButton"
+        type="submit"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        {% if current_variant.available %}
+          Add to cart
+        {% else %}
+          Sold out
+        {% endif %}
+      </button>
+
+    {% endform %}
+
+    <ul class="product-page__benefits">
+      <li>Designed for everyday wear</li>
+      <li>Made for your daily routine</li>
+      <li>Simple, versatile comfort essential</li>
+    </ul>
+
+  </div>
+
+</section>
+
+<section class="soleflow-information">
+
+  <div class="soleflow-information__heading">
+
+    <p class="product-page__eyebrow">THE DETAILS</p>
+
+    <h2>Made for your everyday</h2>
+
+    <p>
+      Simple essentials, clear product information, and a
+      straightforward shopping experience.
+    </p>
+
+  </div>
+
+  <div class="soleflow-faq">
+
+    <details>
+      <summary>How do I choose my size?</summary>
+
+      <div class="soleflow-faq__answer">
+        <p>
+          Check the size information supplied with the product
+          before ordering. If the product has multiple size
+          options, select the option that matches your needs.
+        </p>
+
+        <p>
+          Demo store note: replace this guidance with the
+          manufacturer's verified size chart before launch.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How should I care for my insoles?</summary>
+
+      <div class="soleflow-faq__answer">
+        <p>
+          Follow the care instructions supplied by the
+          manufacturer. Confirm the recommended cleaning method
+          before publishing product-specific care advice.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>When will my order arrive?</summary>
+
+      <div class="soleflow-faq__answer">
+
+        <p>
+          <strong>Proposed demo delivery policy</strong>
+        </p>
+
+        <p>
+          SoleFlow plans to offer courier delivery throughout
+          South Africa.
+        </p>
+
+        <ul>
+          <li>
+            Estimated delivery: 2–5 business days after dispatch.
+          </li>
+          <li>
+            Delivery fees will be displayed at checkout.
+          </li>
+          <li>
+            Tracking details will be provided after dispatch.
+          </li>
+        </ul>
+
+        <p>
+          Delivery times may vary depending on your location
+          and courier availability. These arrangements must
+          be confirmed before the store launches.
+        </p>
+
+      </div>
+    </details>
+
+    <details>
+      <summary>What is SoleFlow's returns policy?</summary>
+
+      <div class="soleflow-faq__answer">
+
+        <p>
+          <strong>Proposed demo returns policy</strong>
+        </p>
+
+        <p>
+          Customers may request a return within 7 days
+          of receiving their order, subject to applicable
+          consumer protection laws.
+        </p>
+
+        <ul>
+          <li>
+            Items should be unused and in their original packaging.
+          </li>
+          <li>
+            Contact SoleFlow before arranging a return.
+          </li>
+          <li>
+            Refunds will be processed after the returned item is inspected.
+          </li>
+          <li>
+            Faulty or incorrect items should be reported to SoleFlow.
+          </li>
+        </ul>
+
+        <p>
+          Actual return procedures, costs and refund timeframes
+          must be confirmed before launch. Nothing in this
+          proposed policy limits statutory consumer rights.
+        </p>
+
+      </div>
+    </details>
+
+  </div>
+
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const gallery = document.querySelector('.soleflow-gallery');
+
+    if (!gallery) return;
+
+    const mainImage = gallery.querySelector('#SoleFlowMainImage');
+    const thumbnails = gallery.querySelectorAll('[data-soleflow-image]');
+
+    if (!mainImage || !thumbnails.length) return;
+
+    thumbnails.forEach(function (thumbnail) {
+
+      thumbnail.addEventListener('click', function () {
+
+        const newImageUrl = thumbnail.dataset.imageUrl;
+        const newImageAlt = thumbnail.dataset.imageAlt;
+
+        if (!newImageUrl) return;
+
+        mainImage.src = newImageUrl;
+        mainImage.removeAttribute('srcset');
+        mainImage.alt = newImageAlt;
+
+        thumbnails.forEach(function (button) {
+          button.setAttribute('aria-pressed', 'false');
+        });
+
+        thumbnail.setAttribute('aria-pressed', 'true');
+
+      });
+
+    });
+
+  });
+</script>
+
+<script src="{{ 'product-page.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "SoleFlow product",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SoleFlow product"
+    }
+  ]
+}
+{% endschema %}

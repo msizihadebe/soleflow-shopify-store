@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div><a class="wordmark footer-wordmark" href="{{ routes.root_url }}">{{ section.settings.brand_name | default: shop.name }}</a><p>{{ section.settings.tagline | escape }}</p></div>
+    <div class="footer-links"><a href="#benefits">Our approach</a><a href="#product">Shop</a><a href="#reviews">Reviews</a><a href="mailto:hello@example.com">Contact</a></div>
+    <div class="footer-signoff"><span>TAKE THE LONG WAY HOME.</span><span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span></div>
+  </div>
+</footer>
+{% schema %}
+{"name":"SoleFlow footer","settings":[
+  {"type":"text","id":"brand_name","label":"Brand name","default":"SOLEFLOW"},
+  {"type":"text","id":"tagline","label":"Tagline","default":"Comfort for wherever the day takes you."}
+]}
+{% endschema %}

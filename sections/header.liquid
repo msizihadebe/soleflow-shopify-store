@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">{{ section.settings.brand_name | default: shop.name }}</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+      {% if section.settings.menu == blank %}
+        <a href="#benefits">Why SoleFlow</a><a href="#product">Shop</a><a href="#reviews">Reviews</a>
+      {% endif %}
+    </nav>
+    <a class="cart-link" href="{{ routes.cart_url }}">Bag <span class="cart-count">{{ cart.item_count }}</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "SoleFlow header",
+  "settings": [
+    {"type":"text","id":"brand_name","label":"Brand name","default":"SOLEFLOW"},
+    {"type":"link_list","id":"menu","label":"Menu"}
+  ]
+}
+{% endschema %}

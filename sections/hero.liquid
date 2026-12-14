@@ -1,0 +1,137 @@
+
+<section class="hero">
+  <div class="hero-grid container">
+
+    <div class="hero-copy">
+      <p class="eyebrow">
+        {{ section.settings.eyebrow | escape }}
+      </p>
+
+      <h1>
+        {{ section.settings.heading | escape }}
+      </h1>
+
+      <p class="hero-description">
+        {{ section.settings.body | escape }}
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="button button-primary"
+          href="{{ section.settings.button_link | default: '#product' }}"
+        >
+          {{ section.settings.button_label | escape }}
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="text-link" href="#benefits">
+          Discover our approach
+        </a>
+      </div>
+
+      <div class="hero-proof">
+        <span class="proof-label">SOLEFLOW ESSENTIAL</span>
+        <span>Thoughtful comfort for everyday movement.</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      {% if section.settings.image != blank %}
+
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'hero-image',
+            loading: 'eager',
+            alt: section.settings.image.alt
+        }}
+
+      {% else %}
+
+        <div
+          class="product-art"
+          role="img"
+          aria-label="Illustration of a SoleFlow everyday insole"
+        >
+          <div class="art-glow"></div>
+
+          <div class="insole insole-back"></div>
+
+          <div class="insole insole-front">
+            <span>SF / COMFORT SYSTEM</span>
+          </div>
+
+          <div class="art-sticker">
+            WALK<br>
+            YOUR WAY
+            <span>↗</span>
+          </div>
+        </div>
+
+      {% endif %}
+
+      <div class="art-caption">
+        <span>01 / EVERYDAY COMFORT</span>
+        <span>DESIGNED TO MOVE</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>LESS DISTRACTION. MORE ADVENTURE.</span>
+      <span>BUILT FOR YOUR EVERYDAY.</span>
+      <span>LESS DISTRACTION. MORE ADVENTURE.</span>
+      <span>BUILT FOR YOUR EVERYDAY.</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SoleFlow hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "COMFORT, WITHOUT COMPROMISE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make every step feel like your own."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Everyday comfort starts from the ground up. Discover a simple upgrade for the shoes you wear every day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the everyday insole"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SoleFlow hero"
+    }
+  ]
+}
+{% endschema %}
